@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXORA — Future Commerce</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ══ LOADING SCREEN ══ -->
+    <div id="loader">
+      <div class="loader-inner">
+        <div class="loader-logo">NEXORA</div>
+        <div class="loader-bar-wrap">
+          <div class="loader-bar-fill" id="loader-fill"></div>
+        </div>
+        <div class="loader-pct" id="loader-pct">0%</div>
+      </div>
+    </div>
+
+    <!-- ══ TOAST CONTAINER ══ -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- ══ BACK TO TOP ══ -->
+    <button id="back-top" aria-label="Back to top">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
+    </button>
+
+    <!-- ══ NAVBAR ══ -->
+    <header id="navbar" role="banner">
+      <nav class="nav-inner">
+        <a href="#" class="nav-logo" aria-label="Nexora home">NEXORA</a>
+
+        <ul class="nav-links" id="nav-links" role="list">
+          <li><a href="#products" class="nav-link">Shop</a></li>
+          <li><a href="#categories" class="nav-link">Categories</a></li>
+          <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+          <li><a href="#newsletter" class="nav-link">Community</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <!-- Search -->
+          <div class="search-wrap" id="search-wrap">
+            <button
+              class="nav-icon-btn"
+              id="search-toggle"
+              aria-label="Toggle search"
+              aria-expanded="false"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg>
+            </button>
+            <div class="search-drawer" id="search-drawer" role="search">
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Search products…"
+                autocomplete="off"
+                aria-label="Search products"
+              />
+              <div class="search-results" id="search-results"></div>
+            </div>
+          </div>
+
+          <!-- Theme -->
+          <button
+            class="nav-icon-btn"
+            id="theme-toggle"
+            aria-label="Toggle theme"
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+              />
+            </svg>
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+
+          <!-- Cart -->
+          <button
+            class="nav-icon-btn cart-btn"
+            id="cart-toggle"
+            aria-label="Open cart"
+            aria-haspopup="dialog"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span
+              class="cart-count"
+              id="cart-count"
+              aria-label="0 items in cart"
+              >0</span
+            >
+          </button>
+
+          <!-- Hamburger -->
+          <button
+            class="hamburger"
+            id="hamburger"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ══ CART SIDEBAR ══ -->
+    <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+    <aside
+      class="cart-sidebar"
+      id="cart-sidebar"
+      role="dialog"
+      aria-label="Shopping cart"
+      aria-modal="true"
+    >
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button class="cart-close" id="cart-close" aria-label="Close cart">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="cart-body" id="cart-body"></div>
+      <div class="cart-footer" id="cart-footer"></div>
+    </aside>
+
+    <!-- ══ PRODUCT MODAL ══ -->
+    <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+      <div
+        class="modal"
+        id="product-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <button class="modal-close" id="modal-close" aria-label="Close modal">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="modal-content" id="modal-content"></div>
+      </div>
+    </div>
+
+    <!-- ══ MAIN ══ -->
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="hero" aria-label="Hero">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-blobs">
+          <div class="blob blob-1"></div>
+          <div class="blob blob-2"></div>
+          <div class="blob blob-3"></div>
+        </div>
+
+        <div class="hero-inner">
+          <div class="hero-text">
+            <div class="hero-eyebrow" data-reveal>
+              <span class="eyebrow-dot"></span>
+              AI-Powered Commerce — 2026
+            </div>
+            <h1 class="hero-headline" data-reveal>
+              <span class="line">The Future</span>
+              <span class="line accent-line">of Shopping</span>
+              <span class="line">Starts Here</span>
+            </h1>
+            <p class="hero-sub" data-reveal>
+              Curated products. Intelligent recommendations.<br />
+              A store designed for how you live tomorrow.
+            </p>
+            <div class="hero-ctas" data-reveal>
+              <a href="#products" class="btn-primary magnetic">
+                <span>Shop Now</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#categories" class="btn-ghost magnetic"
+                >Explore Categories</a
+              >
+            </div>
+            <div class="hero-stats" data-reveal>
+              <div class="stat">
+                <span class="stat-num" data-count="50000">0</span
+                ><span class="stat-suffix">+</span
+                ><span class="stat-label">Products</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat">
+                <span class="stat-num" data-count="2400000">0</span
+                ><span class="stat-suffix">+</span
+                ><span class="stat-label">Customers</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat">
+                <span class="stat-num" data-count="99">0</span
+                ><span class="stat-suffix">%</span
+                ><span class="stat-label">Satisfaction</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" data-reveal>
+            <div class="hero-device">
+              <div class="device-frame">
+                <div class="device-screen">
+                  <div class="screen-product" id="screen-product"></div>
+                </div>
+              </div>
+              <div class="device-orbit orbit-1">
+                <div class="orbit-badge badge-ai">AI Pick</div>
+              </div>
+              <div class="device-orbit orbit-2">
+                <div class="orbit-badge badge-sale">−40%</div>
+              </div>
+              <div class="device-orbit orbit-3">
+                <div class="orbit-badge badge-new">New Drop</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-scroll-hint" aria-hidden="true">
+          <div class="scroll-line"></div>
+          <span>Scroll</span>
+        </div>
+      </section>
+
+      <!-- TICKER MARQUEE -->
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Free shipping over $75</span><span class="mx">✦</span>
+          <span>New arrivals every Monday</span><span class="mx">✦</span>
+          <span>AI-curated picks just for you</span><span class="mx">✦</span>
+          <span>30-day hassle-free returns</span><span class="mx">✦</span>
+          <span>Carbon-neutral delivery</span><span class="mx">✦</span>
+          <span>Free shipping over $75</span><span class="mx">✦</span>
+          <span>New arrivals every Monday</span><span class="mx">✦</span>
+          <span>AI-curated picks just for you</span><span class="mx">✦</span>
+          <span>30-day hassle-free returns</span><span class="mx">✦</span>
+          <span>Carbon-neutral delivery</span><span class="mx">✦</span>
+        </div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <section
+        class="categories section"
+        id="categories"
+        aria-labelledby="cats-heading"
+      >
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="section-tag">Browse</span>
+            <h2 id="cats-heading">Shop by Category</h2>
+            <p>Every obsession deserves its own universe.</p>
+          </div>
+          <div class="cats-grid" id="cats-grid"></div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section
+        class="products-section section"
+        id="products"
+        aria-labelledby="products-heading"
+      >
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="section-tag">Catalog</span>
+            <h2 id="products-heading">Featured Products</h2>
+            <p>Handpicked by our AI for exceptional quality.</p>
+          </div>
+
+          <!-- Filter bar -->
+          <div
+            class="filter-bar"
+            data-reveal
+            role="group"
+            aria-label="Product filters"
+          >
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="audio">Audio</button>
+            <button class="filter-btn" data-filter="wearables">
+              Wearables
+            </button>
+            <button class="filter-btn" data-filter="home">Home</button>
+            <button class="filter-btn" data-filter="photography">
+              Photography
+            </button>
+            <button class="filter-btn" data-filter="lifestyle">
+              Lifestyle
+            </button>
+          </div>
+
+          <div class="products-grid" id="products-grid" role="list"></div>
+        </div>
+      </section>
+
+      <!-- BRAND BANNER -->
+      <section class="brand-banner section" aria-hidden="true">
+        <div class="brand-inner">
+          <div class="brand-copy" data-reveal>
+            <h2>Intelligence meets<br /><em>impeccable taste.</em></h2>
+            <p>Our AI doesn't just recommend — it understands you.</p>
+            <a href="#products" class="btn-primary magnetic"
+              ><span>Discover More</span></a
+            >
+          </div>
+          <div class="brand-visual" data-reveal>
+            <div class="brand-orb"></div>
+            <div class="brand-grid-lines"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section
+        class="testimonials section"
+        id="testimonials"
+        aria-labelledby="reviews-heading"
+      >
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="section-tag">Reviews</span>
+            <h2 id="reviews-heading">Loved by Millions</h2>
+            <p>Don't take our word for it.</p>
+          </div>
+          <div class="testimonials-track-wrap">
+            <div class="testimonials-track" id="testimonials-track"></div>
+          </div>
+          <div
+            class="testimonial-dots"
+            id="testimonial-dots"
+            role="tablist"
+            aria-label="Testimonial navigation"
+          ></div>
+        </div>
+      </section>
+
+      <!-- NEWSLETTER -->
+      <section
+        class="newsletter section"
+        id="newsletter"
+        aria-labelledby="newsletter-heading"
+      >
+        <div class="container">
+          <div class="newsletter-card" data-reveal>
+            <div class="newsletter-bg-art"></div>
+            <div class="newsletter-content">
+              <span class="section-tag">Community</span>
+              <h2 id="newsletter-heading">Stay Ahead of the Curve</h2>
+              <p>
+                Weekly drops, exclusive discounts, and AI picks — delivered to
+                your inbox.
+              </p>
+              <form class="newsletter-form" id="newsletter-form" novalidate>
+                <div class="input-wrap">
+                  <input
+                    type="email"
+                    id="nl-email"
+                    placeholder="your@email.com"
+                    aria-label="Email address"
+                    required
+                  />
+                  <button type="submit" class="btn-primary magnetic">
+                    <span>Subscribe</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    >
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="nl-note">
+                  No spam. Unsubscribe anytime. We value your privacy.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ══ FOOTER ══ -->
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="footer-logo">NEXORA</div>
+            <p>The future of commerce,<br />crafted with intention.</p>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="Twitter">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                  />
+                </svg>
+              </a>
+              <a href="#" class="social-link" aria-label="Instagram">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle
+                    cx="17.5"
+                    cy="6.5"
+                    r="1"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                </svg>
+              </a>
+              <a href="#" class="social-link" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"
+                  />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-cols">
+            <div class="footer-col">
+              <h4>Shop</h4>
+              <ul>
+                <li><a href="#">New Arrivals</a></li>
+                <li><a href="#">Best Sellers</a></li>
+                <li><a href="#">AI Picks</a></li>
+                <li><a href="#">Sale</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Company</h4>
+              <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Press</a></li>
+                <li><a href="#">Blog</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Support</h4>
+              <ul>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Returns</a></li>
+                <li><a href="#">Shipping</a></li>
+                <li><a href="#">Contact</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Legal</h4>
+              <ul>
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Terms</a></li>
+                <li><a href="#">Cookies</a></li>
+                <li><a href="#">Accessibility</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Nexora Inc. All rights reserved.</p>
+          <p class="footer-made">Crafted for the future.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
